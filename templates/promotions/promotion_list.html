@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Promotions &amp; Offers · {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Campaigns &amp; Codes</span>
+      <h1 class="section-title">Seasonal Promotions</h1>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'products:list' %}">Shop Catalog</a>
+  </div>
+
+  <div class="grid-auto">
+    {% for promo in promotions %}
+      <article class="card">
+        <div class="card-footer-row" style="margin-top: 0; padding-top: 0;">
+          <span class="badge">{{ promo.discount_percent }}% OFF</span>
+          <span class="badge badge-dark">{{ promo.code }}</span>
+        </div>
+        <h2 class="card-title">{{ promo.title }}</h2>
+        <p class="card-text">{{ promo.description }}</p>
+        <p class="field-help" style="margin: 0;">
+          Valid {{ promo.start_date|date:"M d, Y" }} &ndash; {{ promo.end_date|date:"M d, Y" }}
+        </p>
+      </article>
+    {% empty %}
+      <div class="card">
+        <h2 class="card-title">No Active Promotions</h2>
+        <p class="card-text">Check back soon for new MetroBoutiqueConnect seasonal campaigns.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

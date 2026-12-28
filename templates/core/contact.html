@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Store · {{ store_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'core:home' %}">Home</a>
+  <span aria-hidden="true">/</span>
+  <span>Contact</span>
+</nav>
+
+<section class="section grid-2" style="align-items: start;">
+  <div class="form-card" style="margin: 0; max-width: none;">
+    <span class="eyebrow">Boutique Concierge</span>
+    <h1 class="section-title">Contact {{ store_name }}</h1>
+    <p class="lead" style="margin-top: 0.45rem; margin-bottom: 1.4rem;">
+      Send styling questions, fitting requests, bulk boutique inquiries, or account questions directly to our store team.
+    </p>
+
+    <form method="post" novalidate class="form-grid">
+      {% csrf_token %}
+      {% include 'partials/_form_fields.html' %}
+      <button type="submit" class="btn btn-primary">Send Inquiry</button>
+    </form>
+  </div>
+
+  <aside class="card">
+    <span class="eyebrow">Flagship Details</span>
+    <h2 class="section-title">{{ store_info.flagship_name }}</h2>
+    <p class="card-text">Prefer speaking with our styling desk directly or visiting our showroom?</p>
+
+    <div class="info-list" style="margin-top: 0.5rem;">
+      <div class="info-row">
+        <strong>Address</strong>
+        <span>{{ store_info.address }}</span>
+      </div>
+      <div class="info-row">
+        <strong>Phone</strong>
+        <span>{{ store_info.phone }}</span>
+      </div>
+      <div class="info-row">
+        <strong>WhatsApp</strong>
+        <span>{{ store_info.whatsapp }}</span>
+      </div>
+      <div class="info-row">
+        <strong>Email</strong>
+        <span>{{ store_info.email }}</span>
+      </div>
+      {% for slot in store_info.hours %}
+        <div class="info-row">
+          <strong>{{ slot.days }}</strong>
+          <span>{{ slot.time }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="card-footer-row" style="margin-top: 1rem;">
+      <a class="btn btn-outline btn-sm" href="{% url 'core:store_info' %}">Full Store Information</a>
+      {% if not user.is_authenticated %}
+        <a class="btn btn-accent btn-sm" href="{% url 'accounts:register' %}">Customer Registration</a>
+      {% endif %}
+    </div>
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders · {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Fulfillment History</span>
+      <h1 class="section-title">Customer Orders</h1>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'cart:index' %}">View Bag</a>
+  </div>
+
+  {% if orders %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Order #</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Placed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td><strong>{{ order.order_number }}</strong></td>
+              <td><span class="badge">{{ order.get_status_display }}</span></td>
+              <td>₹{{ order.total_amount }}</td>
+              <td>{{ order.created_at|date:"M d, Y" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="card">
+      <h2 class="card-title">No Orders Placed Yet</h2>
+      <p class="card-text">Authenticated customer orders will appear here with real-time status tracking.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

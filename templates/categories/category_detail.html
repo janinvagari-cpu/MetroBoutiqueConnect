@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load storefront_tags %}
+
+{% block title %}{{ category.name }} · {{ store_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'core:home' %}">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="{% url 'categories:list' %}">Fashion Groups</a>
+  <span aria-hidden="true">/</span>
+  <span>{{ category.name }}</span>
+</nav>
+
+<section class="section">
+  <div class="category-hero">
+    <div>
+      <span class="badge">{{ category.get_department_display }}</span>
+      <h1 class="section-title" style="margin-top: 0.5rem;">{{ category.name }}</h1>
+      {% if category.tagline %}
+        <p style="font-weight: 600; margin: 0.45rem 0;">{{ category.tagline }}</p>
+      {% endif %}
+      <p class="lead" style="margin-top: 0.5rem;">{{ category.description }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-sm" href="{% url 'products:list' %}?category={{ category.slug }}">Filter in Catalog</a>
+        <a class="btn btn-outline btn-sm" href="{% url 'categories:list' %}">All Fashion Groups</a>
+        {% if user.is_authenticated and user.is_staff_member %}
+          <a class="btn btn-outline btn-sm" href="{% url 'categories:edit' category.slug %}">Edit Group</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="category-hero-media">
+      <img src="{% category_img category %}" alt="{{ category.name }}">
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2 class="section-title">Products in {{ category.name }}</h2>
+    {% if not user.is_authenticated %}
+      <a class="btn btn-outline btn-sm" href="{% url 'accounts:register' %}">Join Store</a>
+    {% endif %}
+  </div>
+
+  <div class="grid-auto">
+    {% for product in products %}
+      <article class="card">
+        <a class="card-media" href="{{ product.get_absolute_url }}">
+          <img src="{% product_img product %}" alt="{{ product.name }}">
+        </a>
+        <span class="badge badge-muted">{{ product.brand }}</span>
+        <h3 class="card-title">{{ product.name }}</h3>
+        <p class="card-text">{{ product.short_description|default:product.description|truncatewords:16 }}</p>
+        <div class="card-footer-row">
+          <span class="price-tag">&#8377;{{ product.base_price }}</span>
+          <a class="btn btn-primary btn-sm" href="{{ product.get_absolute_url }}">View Product</a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="card">
+        <h3 class="card-title">No Active Products in This Group Yet</h3>
+        <p class="card-text">Products assigned to {{ category.name }} will appear here.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

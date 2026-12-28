@@ -1,0 +1,13 @@
+{% extends 'core/category_showcase_base.html' %}
+
+{% block category_guide %}
+<section class="section">
+  <div class="card">
+    <span class="eyebrow">Silk &amp; Lace Care</span>
+    <h2 class="card-title">Delicate Fabric &amp; Fit Guidance</h2>
+    <p class="card-text">
+      Hand-wash mulberry silk and floral lace intimates in cool pH-neutral water and dry flat away from direct sunlight. For discreet fit advice, <a href="{% url 'core:contact' %}" style="color: var(--accent-dark); font-weight: 600;">contact our boutique specialists</a> or <a href="{% url 'accounts:register' %}" style="color: var(--accent-dark); font-weight: 600;">create a customer account</a> to save your picks.
+    </p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load storefront_tags %}
+
+{% block title %}Fashion Catalog · {{ store_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'core:home' %}">Home</a>
+  <span aria-hidden="true">/</span>
+  <span>Catalog</span>
+</nav>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Boutique Merchandise</span>
+      <h1 class="section-title">
+        {% if selected_category_obj %}
+          {{ selected_category_obj.name }} Catalog
+        {% else %}
+          Fashion Catalog
+        {% endif %}
+      </h1>
+    </div>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+      <a class="btn btn-outline btn-sm" href="{% url 'variants:list' %}">Size &amp; Color Variants</a>
+      <a class="btn btn-outline btn-sm" href="{% url 'categories:list' %}">Fashion Categories</a>
+    </div>
+  </div>
+
+  <form method="get" class="filter-bar">
+    <select name="category" class="form-control" aria-label="Filter by fashion group">
+      <option value="">All Fashion Groups</option>
+      {% for category in categories %}
+        <option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>
+          {{ category.name }}
+        </option>
+      {% endfor %}
+    </select>
+    <input
+      type="search"
+      name="q"
+      value="{{ search_query }}"
+      placeholder="Search products, brands, categories, or SKU..."
+      class="form-control"
+      aria-label="Search catalog"
+    >
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+    {% if selected_category or search_query %}
+      <a class="btn btn-outline btn-sm" href="{% url 'products:list' %}">Reset</a>
+    {% endif %}
+  </form>
+
+  <div class="grid-auto">
+    {% for product in products %}
+      <article class="card">
+        <a class="card-media" href="{{ product.get_absolute_url }}">
+          <img src="{% product_img product %}" alt="{{ product.name }}">
+        </a>
+        <span class="badge badge-muted">{{ product.category.name }}</span>
+        <h2 class="card-title">{{ product.name }}</h2>
+        <p class="card-text">{{ product.short_description|default:product.description|truncatewords:16 }}</p>
+        <div class="card-footer-row">
+          <span class="price-tag">&#8377;{{ product.base_price }}</span>
+          <a class="btn btn-primary btn-sm" href="{{ product.get_absolute_url }}">View Details</a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="card">
+        <h2 class="card-title">No Matching Products</h2>
+        <p class="card-text">
+          {% if search_query %}
+            No items matched "{{ search_query }}". Reset filters or browse our signature fashion categories.
+          {% else %}
+            Reset filters or explore fashion product groups to browse collections.
+          {% endif %}
+        </p>
+        <div class="card-footer-row">
+          <a class="btn btn-primary btn-sm" href="{% url 'products:list' %}">Show All Products</a>
+          <a class="btn btn-outline btn-sm" href="{% url 'categories:list' %}">Explore Categories</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

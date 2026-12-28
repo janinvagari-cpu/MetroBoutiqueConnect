@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About {{ store_name }} · Fashion House &amp; Story{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'core:home' %}">Home</a>
+  <span aria-hidden="true">/</span>
+  <span>About</span>
+</nav>
+
+<section class="section category-hero">
+  <div>
+    <span class="eyebrow">Our Fashion House</span>
+    <h1 class="display-title">About {{ store_name }}</h1>
+    <p class="lead">{{ store_info.about_story }}</p>
+    <div class="styling-note">
+      <strong>Our Mission:</strong> {{ store_info.mission }}
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'products:list' %}">Browse Catalog</a>
+      <a class="btn btn-outline" href="{% url 'core:store_info' %}">Store Information</a>
+      <a class="btn btn-outline" href="{% url 'core:contact' %}">Contact Concierge</a>
+    </div>
+  </div>
+  <div class="category-hero-media">
+    <img src="{% static store_info.interior_image %}" alt="MetroBoutiqueConnect boutique showroom">
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Curated Departments</span>
+      <h2 class="section-title">Five Signature Fashion Categories</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'categories:list' %}">All Fashion Groups</a>
+  </div>
+  <div class="grid-5">
+    {% for cat in week2_categories %}
+      <article class="card">
+        <a class="card-media" href="{% url cat.url_name %}">
+          <img src="{% static cat.static_image %}" alt="{{ cat.name }}">
+        </a>
+        <h3 class="card-title">{{ cat.name }}</h3>
+        <p class="card-text">{{ cat.tagline|truncatewords:14 }}</p>
+        <div class="card-footer-row">
+          <a class="btn btn-outline btn-sm" href="{% url cat.url_name %}">Explore</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">In-Store &amp; Online Care</span>
+      <h2 class="section-title">Boutique Styling Services</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'core:store_info' %}">Hours &amp; Location</a>
+  </div>
+  <div class="grid-2">
+    {% for service in store_info.services %}
+      <article class="card">
+        <h3 class="card-title">{{ service.title }}</h3>
+        <p class="card-text">{{ service.detail }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Platform Architecture</span>
+      <h2 class="section-title">11 Modular Store Applications</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'accounts:roles' %}">Role Permissions</a>
+  </div>
+  <p class="card-text" style="margin-bottom: 1rem;">{{ project_abstract }}</p>
+  <div class="grid-auto">
+    {% for mod in registered_modules %}
+      <article class="card">
+        <div class="card-footer-row" style="margin-top: 0; padding-top: 0;">
+          <span class="badge {% if mod.is_installed %}badge-success{% else %}badge-danger{% endif %}">
+            {% if mod.is_installed %}Registered{% else %}Pending{% endif %}
+          </span>
+          <span class="badge badge-muted">{{ mod.app_label }}</span>
+        </div>
+        <h3 class="card-title">{{ mod.title }}</h3>
+        <p class="card-text">{{ mod.summary }}</p>
+        <div class="card-footer-row">
+          <a class="btn btn-outline btn-sm" href="{% url mod.url_name %}">Open Module</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

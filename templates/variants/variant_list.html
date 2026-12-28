@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Variants Matrix · {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Size &amp; Color Architecture</span>
+      <h1 class="section-title">Product Variants Matrix</h1>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'products:list' %}">Back to Catalog</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Product</th>
+          <th>Fashion Group</th>
+          <th>Size</th>
+          <th>Color</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for variant in variants %}
+          <tr>
+            <td><strong>{{ variant.sku_code }}</strong></td>
+            <td><a href="{{ variant.product.get_absolute_url }}">{{ variant.product.name }}</a></td>
+            <td>{{ variant.product.category.name }}</td>
+            <td>{{ variant.size }}</td>
+            <td>
+              <span class="swatch-dot" style="background-color: {{ variant.color_hex }};"></span>
+              {{ variant.color_name }}
+            </td>
+            <td>₹{{ variant.effective_price }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6">No variants have been registered yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

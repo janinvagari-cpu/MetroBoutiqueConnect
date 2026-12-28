@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Fashion Groups · {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Staff Merchandising</span>
+      <h1 class="section-title">Manage Fashion Product Groups</h1>
+    </div>
+    <a class="btn btn-primary btn-sm" href="{% url 'categories:create' %}">+ Add Fashion Group</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Order</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for category in categories %}
+          <tr>
+            <td><strong>{{ category.name }}</strong></td>
+            <td>{{ category.get_department_display }}</td>
+            <td>{{ category.display_order }}</td>
+            <td>
+              <span class="badge {% if category.is_active %}badge-success{% else %}badge-muted{% endif %}">
+                {% if category.is_active %}Active{% else %}Hidden{% endif %}
+              </span>
+            </td>
+            <td>
+              <a class="btn btn-outline btn-sm" href="{% url 'categories:edit' category.slug %}">Edit</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5">No fashion product groups created yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

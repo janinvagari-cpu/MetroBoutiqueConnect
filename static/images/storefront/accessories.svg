@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg-acc" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8F3EC"/>
+      <stop offset="1" stop-color="#E7DAC9"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="210" y1="220" x2="490" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B36E3F"/>
+      <stop offset="1" stop-color="#7B4522"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-acc)"/>
+  <!-- Travertine Plinth -->
+  <rect x="130" y="435" width="540" height="72" rx="10" fill="#FBF8F3" stroke="#DACBB8" stroke-width="2"/>
+  <rect x="165" y="410" width="470" height="28" rx="6" fill="#F0E6D8" stroke="#DACBB8" stroke-width="2"/>
+  <!-- Structured Leather Tote -->
+  <path d="M275 235c0-42 32-72 72-72s72 30 72 72" stroke="#6E3D1E" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M225 235h244l18 175H207l18-175z" rx="12" fill="url(#leather)" stroke="#5E3317" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M222 268h250" stroke="#D9A77C" stroke-width="2" opacity="0.65"/>
+  <rect x="331" y="255" width="32" height="26" rx="5" fill="#E7C8A9" stroke="#7B4522" stroke-width="2"/>
+  <!-- Silk Twill Scarf Draped -->
+  <path d="M470 295c48-28 112-10 132 34 14 30-8 66-42 80H476l-6-114z" fill="#2A2421" opacity="0.92"/>
+  <path d="M486 318c34-14 78-4 92 22 10 18-6 42-32 52h-58l-2-74z" stroke="#E7C8A9" stroke-width="2" fill="none"/>
+  <!-- Sculptural Gold Hoops & Eyewear -->
+  <circle cx="578" cy="215" r="32" stroke="#B68346" stroke-width="7" fill="none"/>
+  <circle cx="634" cy="228" r="24" stroke="#B68346" stroke-width="6" fill="none"/>
+  <rect x="168" y="348" width="66" height="36" rx="14" fill="#18181B" stroke="#C59862" stroke-width="3"/>
+  <rect x="246" y="348" width="66" height="36" rx="14" fill="#18181B" stroke="#C59862" stroke-width="3"/>
+  <path d="M234 362h12" stroke="#C59862" stroke-width="4" stroke-linecap="round"/>
+</svg>

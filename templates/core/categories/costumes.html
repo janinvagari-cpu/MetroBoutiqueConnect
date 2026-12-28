@@ -1,0 +1,13 @@
+{% extends 'core/category_showcase_base.html' %}
+
+{% block category_guide %}
+<section class="section">
+  <div class="card">
+    <span class="eyebrow">Costume Atelier Guide</span>
+    <h2 class="card-title">Bespoke Fittings &amp; Stage Sizing</h2>
+    <p class="card-text">
+      Every costume silhouette includes interior seam allowances and adjustable lacing or concealed hooks. Need custom hem adjustments before an event? Visit our <a href="{% url 'core:store_info' %}" style="color: var(--accent-dark); font-weight: 600;">Flagship Showroom</a> or <a href="{% url 'core:contact' %}" style="color: var(--accent-dark); font-weight: 600;">message our fitting desk</a>.
+    </p>
+  </div>
+</section>
+{% endblock %}

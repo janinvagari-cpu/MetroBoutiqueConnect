@@ -1,0 +1,13 @@
+{% extends 'core/category_showcase_base.html' %}
+
+{% block category_guide %}
+<section class="section">
+  <div class="card">
+    <span class="eyebrow">Salon Couture Guide</span>
+    <h2 class="card-title">Cap Fit &amp; Lace Maintenance</h2>
+    <p class="card-text">
+      Our HD lace units feature breathable adjustable straps fitting 21.5"–22.5" circumferences comfortably. Book complimentary hairline customization at our <a href="{% url 'core:store_info' %}" style="color: var(--accent-dark); font-weight: 600;">Atelier Salon</a> or check <a href="{% url 'variants:list' %}" style="color: var(--accent-dark); font-weight: 600;">available shades &amp; cap sizes</a>.
+    </p>
+  </div>
+</section>
+{% endblock %}

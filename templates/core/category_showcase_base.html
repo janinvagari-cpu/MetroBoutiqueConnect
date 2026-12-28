@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static storefront_tags %}
+
+{% block title %}{{ category_meta.name }} · {{ store_name }}{% endblock %}
+{% block meta_description %}{{ category_meta.tagline }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'core:home' %}">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="{% url 'categories:list' %}">Fashion Categories</a>
+  <span aria-hidden="true">/</span>
+  <span>{{ category_meta.name }}</span>
+</nav>
+
+<section class="category-hero">
+  <div>
+    <span class="eyebrow">{{ category_meta.eyebrow }}</span>
+    <h1 class="display-title">{{ category_meta.name }}</h1>
+    <p class="lead">{{ category_meta.description }}</p>
+
+    <ul class="highlight-list">
+      {% for point in category_meta.highlights %}
+        <li>
+          <span class="highlight-bullet" aria-hidden="true">&bull;</span>
+          <span>{{ point }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="styling-note">
+      <strong>Stylist Tip:</strong> {{ category_meta.styling_tip }}
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'products:list' %}?category={{ category_meta.slug }}">
+        Browse {{ category_meta.name }} in Catalog
+      </a>
+      {% if category and category_active %}
+        <a class="btn btn-outline" href="{{ category.get_absolute_url }}">
+          Category Listing
+        </a>
+      {% else %}
+        <a class="btn btn-outline" href="{% url 'categories:list' %}">All Categories</a>
+      {% endif %}
+      {% if not user.is_authenticated %}
+        <a class="btn btn-accent" href="{% url 'accounts:register' %}">Join to Save Favorites</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="category-hero-media">
+    {% if category and category.image %}
+      <img src="{{ category.image.url }}" alt="{{ category_meta.name }} showcase">
+    {% else %}
+      <img src="{% static category_meta.static_image %}" alt="{{ category_meta.name }} showcase">
+    {% endif %}
+  </div>
+</section>
+
+{% block category_guide %}{% endblock %}
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Curated Merchandise</span>
+      <h2 class="section-title">{{ category_meta.name }} Collection</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'products:list' %}?category={{ category_meta.slug }}">
+      Filter in Catalog
+    </a>
+  </div>
+
+  {% if not category_active %}
+    <div class="card">
+      <h3 class="card-title">{{ category_meta.name }} Collection Is Refreshing</h3>
+      <p class="card-text">Our stylists are updating seasonal pieces for this department. Explore our active catalog meanwhile.</p>
+      <div class="card-footer-row">
+        <a class="btn btn-primary btn-sm" href="{% url 'products:list' %}">Browse Active Catalog</a>
+      </div>
+    </div>
+  {% else %}
+    <div class="grid-auto">
+      {% for product in products %}
+        <article class="card">
+          <a class="card-media" href="{{ product.get_absolute_url }}">
+            <img src="{% product_img product %}" alt="{{ product.name }}">
+          </a>
+          <span class="badge badge-muted">{{ product.brand }} · {{ product.variants.count }} variant{{ product.variants.count|pluralize }}</span>
+          <h3 class="card-title">{{ product.name }}</h3>
+          <p class="card-text">{{ product.short_description|default:product.description|truncatewords:16 }}</p>
+          <div class="card-footer-row">
+            <span class="price-tag">&#8377;{{ product.base_price }}</span>
+            <a class="btn btn-primary btn-sm" href="{{ product.get_absolute_url }}">Product Details</a>
+          </div>
+        </article>
+      {% empty %}
+        <div class="card">
+          <h3 class="card-title">Seasonal {{ category_meta.name }} Arrivals Coming Soon</h3>
+          <p class="card-text">Browse our full catalog or register as a customer to receive early release updates.</p>
+          <div class="card-footer-row">
+            <a class="btn btn-primary btn-sm" href="{% url 'products:list' %}">Open Catalog</a>
+            <a class="btn btn-outline btn-sm" href="{% url 'accounts:register' %}">Create Account</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Explore More Departments</span>
+      <h2 class="section-title">Continue Browsing</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'core:store_info' %}">Showroom Services</a>
+  </div>
+  <div class="grid-auto">
+    {% for sibling in sibling_categories %}
+      <article class="card">
+        <a class="card-media" href="{% url sibling.url_name %}">
+          <img src="{% static sibling.static_image %}" alt="{{ sibling.name }}">
+        </a>
+        <h3 class="card-title">{{ sibling.name }}</h3>
+        <p class="card-text">{{ sibling.tagline|truncatewords:12 }}</p>
+        <div class="card-footer-row">
+          <a class="btn btn-outline btn-sm" href="{% url sibling.url_name %}">Visit {{ sibling.name }}</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

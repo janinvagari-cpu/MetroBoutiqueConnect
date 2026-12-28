@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Restricted · {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="form-card" style="text-align: center;">
+  <span class="badge badge-danger">403 Forbidden</span>
+  <h1 class="section-title" style="margin-top: 0.75rem;">Permission Required</h1>
+  <p class="lead" style="margin-top: 0.75rem;">
+    {{ denied_message|default:"You do not have permission to access this store operations page." }}
+  </p>
+  <div class="hero-actions" style="justify-content: center;">
+    <a class="btn btn-primary" href="{% url 'core:home' %}">Return to Storefront</a>
+    <a class="btn btn-outline" href="{% url 'accounts:roles' %}">View Role Permissions</a>
+  </div>
+</section>
+{% endblock %}

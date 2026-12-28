@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Store Information &amp; Hours · {{ store_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'core:home' %}">Home</a>
+  <span aria-hidden="true">/</span>
+  <span>Store Information</span>
+</nav>
+
+<section class="section category-hero">
+  <div>
+    <span class="eyebrow">Flagship Showroom</span>
+    <h1 class="display-title">Store Information</h1>
+    <p class="lead">
+      Visit <strong>{{ store_info.flagship_name }}</strong> for personal styling appointments, costume fittings, wig lace customization, and seamless online order pickup.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'core:contact' %}">Book Concierge / Contact</a>
+      <a class="btn btn-outline" href="{% url 'products:list' %}">Browse Catalog</a>
+      {% if not user.is_authenticated %}
+        <a class="btn btn-outline" href="{% url 'accounts:register' %}">Register Account</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="category-hero-media">
+    <img src="{% static store_info.interior_image %}" alt="{{ store_info.flagship_name }} interior">
+  </div>
+</section>
+
+<section class="section grid-2">
+  <article class="card">
+    <span class="eyebrow">Location &amp; Direct Desk</span>
+    <h2 class="section-title">Visit &amp; Reach Us</h2>
+    <div class="info-list" style="margin-top: 0.75rem;">
+      <div class="info-row">
+        <strong>Address</strong>
+        <span>{{ store_info.address }}</span>
+      </div>
+      <div class="info-row">
+        <strong>Telephone</strong>
+        <span>{{ store_info.phone }}</span>
+      </div>
+      <div class="info-row">
+        <strong>WhatsApp Styling</strong>
+        <span>{{ store_info.whatsapp }}</span>
+      </div>
+      <div class="info-row">
+        <strong>Concierge Email</strong>
+        <span>{{ store_info.email }}</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="eyebrow">Showroom Timings</span>
+    <h2 class="section-title">Opening Hours</h2>
+    <div class="info-list" style="margin-top: 0.75rem;">
+      {% for slot in store_info.hours %}
+        <div class="info-row">
+          <strong>{{ slot.days }}</strong>
+          <span>{{ slot.time }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="styling-note">
+      Same-day Click &amp; Collect orders placed before 4:00 PM are ready for showroom fitting the same evening.
+    </div>
+  </article>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Concierge Services</span>
+      <h2 class="section-title">In-Store Experience &amp; Policies</h2>
+    </div>
+  </div>
+  <div class="grid-2">
+    {% for service in store_info.services %}
+      <article class="card">
+        <h3 class="card-title">{{ service.title }}</h3>
+        <p class="card-text">{{ service.detail }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Store Directory</span>
+      <h2 class="section-title">Explore Fashion Departments</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'categories:list' %}">View All Groups</a>
+  </div>
+  <div class="grid-5">
+    {% for cat in storefront_categories %}
+      <article class="card">
+        <h3 class="card-title">{{ cat.name }}</h3>
+        <p class="card-text">{{ cat.eyebrow }}</p>
+        <div class="card-footer-row">
+          <a class="btn btn-outline btn-sm" href="{% url cat.url_name %}">Open Page</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

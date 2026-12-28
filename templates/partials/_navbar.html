@@ -1,0 +1,118 @@
+{% load static %}
+<header class="site-header">
+  <div class="top-announcement">
+    <div class="container top-announcement-inner">
+      <span>MetroBoutiqueConnect · Costumes, Wigs, Lingerie, Accessories &amp; Shoes</span>
+      <span class="top-announcement-links">
+        <a href="{% url 'core:store_info' %}">Store Hours &amp; Flagship</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="{% url 'promotions:list' %}">Offers: METRO15</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="container nav-bar">
+    <a class="brand-link" href="{% url 'core:home' %}">
+      <img class="brand-emblem" src="{% static 'images/boutique-emblem.svg' %}" alt="MetroBoutiqueConnect emblem">
+      <span class="brand-text">
+        <span class="brand-title">MetroBoutiqueConnect</span>
+        <span class="brand-sub">Curated Fashion House</span>
+      </span>
+    </a>
+
+    <div class="nav-mobile-controls">
+      <a class="btn btn-outline btn-sm" href="{% url 'cart:index' %}">
+        Bag <span class="nav-pill-count">{{ cart_item_count }}</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav-panel"
+      >
+        Menu
+      </button>
+    </div>
+
+    <div id="primary-nav-panel" class="nav-panel" data-nav-panel>
+      <form class="nav-search-form" role="search" method="get" action="{% url 'products:list' %}">
+        <label class="sr-only" for="header-product-search">Search products</label>
+        <input
+          id="header-product-search"
+          type="search"
+          name="q"
+          value="{% if request.resolver_match.app_name == 'products' %}{{ request.GET.q|default:'' }}{% endif %}"
+          placeholder="Search costumes, wigs, lingerie, accessories, shoes..."
+          class="form-control nav-search-input"
+        >
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+      </form>
+
+      <div class="nav-actions">
+        <a class="nav-link desktop-bag-link" href="{% url 'cart:index' %}">
+          Bag <span class="nav-pill-count">{{ cart_item_count }}</span>
+        </a>
+        {% if user.is_authenticated %}
+          <a class="nav-link" href="{% url 'wishlist:index' %}">
+            Wishlist <span class="nav-pill-count">{{ wishlist_item_count }}</span>
+          </a>
+          <a class="nav-link" href="{% url 'orders:list' %}">Orders</a>
+          {% if user.is_staff_member %}
+            <a class="btn btn-accent btn-sm" href="{% url 'administration:dashboard' %}">Staff Portal</a>
+          {% endif %}
+          <a class="btn btn-outline btn-sm" href="{% url 'accounts:profile' %}">{{ user.username }}</a>
+          <form class="inline-logout-form" method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary btn-sm">Sign Out</button>
+          </form>
+        {% else %}
+          <a class="btn btn-outline btn-sm" href="{% url 'accounts:login' %}">Sign In</a>
+          <a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">Register</a>
+        {% endif %}
+      </div>
+
+      <nav class="nav-links-wrap" aria-label="Primary and category navigation">
+        <ul class="nav-links">
+          <li>
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' and request.resolver_match.app_name == 'core' %}is-active{% endif %}" href="{% url 'core:home' %}">
+              Home
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}" href="{% url 'core:about' %}">
+              About
+            </a>
+          </li>
+          {% for cat in storefront_categories %}
+            <li>
+              <a class="nav-link nav-category-link {% if request.resolver_match.url_name == cat.slug %}is-active{% endif %}" href="{% url cat.url_name %}">
+                {{ cat.name }}
+              </a>
+            </li>
+          {% endfor %}
+          <li>
+            <a class="nav-link {% if request.resolver_match.app_name == 'products' %}is-active{% endif %}" href="{% url 'products:list' %}">
+              Catalog
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {% if request.resolver_match.app_name == 'categories' %}is-active{% endif %}" href="{% url 'categories:list' %}">
+              All Categories
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {% if request.resolver_match.url_name == 'store_info' %}is-active{% endif %}" href="{% url 'core:store_info' %}">
+              Store Info
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}" href="{% url 'core:contact' %}">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>

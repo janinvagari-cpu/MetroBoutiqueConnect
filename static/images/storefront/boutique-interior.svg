@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg-int" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBF8F3"/>
+      <stop offset="1" stop-color="#EDE3D5"/>
+    </linearGradient>
+    <linearGradient id="arch-shade" x1="400" y1="70" x2="400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E4D5C2"/>
+      <stop offset="1" stop-color="#F9F5EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg-int)"/>
+  <!-- Floor -->
+  <path d="M0 415h800v85H0z" fill="#E5D9C8"/>
+  <!-- Three Architectural Boutique Arches -->
+  <path d="M110 415V175c0-52 42-94 94-94s94 42 94 94v240H110z" fill="url(#arch-shade)" stroke="#D4C2AC" stroke-width="2"/>
+  <path d="M326 415V150c0-46 38-84 84-84s84 38 84 84v265H326z" fill="#18181B"/>
+  <path d="M522 415V175c0-52 42-94 94-94s94 42 94 94v240H522z" fill="url(#arch-shade)" stroke="#D4C2AC" stroke-width="2"/>
+  <!-- Brass Garment Rack Left -->
+  <path d="M138 190h132M152 190v205M256 190v205" stroke="#9C5F34" stroke-width="4" stroke-linecap="round"/>
+  <path d="M168 194l-14 110h34l-8-110h-12z" fill="#9C5F34"/>
+  <path d="M196 194l-10 120h34l-10-120h-14z" fill="#52525B"/>
+  <path d="M226 194l-8 104h30l-8-104h-14z" fill="#D5B899"/>
+  <!-- Center Mirror & Showroom Emblem -->
+  <circle cx="410" cy="145" r="24" fill="#27272A" stroke="#E7C8A9" stroke-width="2"/>
+  <path d="M398 154v-18l8 10 4-10 4 10 8-10v18" stroke="#E7C8A9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="356" y="325" width="108" height="90" rx="8" fill="#27272A" stroke="#9C5F34" stroke-width="2"/>
+  <rect x="372" y="295" width="76" height="30" rx="6" fill="#E7C8A9"/>
+  <!-- Right Plinths & Velvet Seating -->
+  <rect x="556" y="275" width="118" height="140" rx="8" fill="#F8F3EC" stroke="#D4C2AC" stroke-width="2"/>
+  <rect x="576" y="218" width="78" height="57" rx="8" fill="#9C5F34"/>
+  <ellipse cx="410" cy="448" rx="145" ry="18" fill="#D2B89B" opacity="0.55"/>
+</svg>

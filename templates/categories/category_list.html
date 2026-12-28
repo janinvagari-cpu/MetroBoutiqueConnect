@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load storefront_tags %}
+
+{% block title %}Fashion Product Groups · {{ store_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'core:home' %}">Home</a>
+  <span aria-hidden="true">/</span>
+  <span>Fashion Categories</span>
+</nav>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Curated Departments</span>
+      <h1 class="section-title">Fashion Product Groups</h1>
+    </div>
+    {% if user.is_authenticated and user.is_staff_member %}
+      <a class="btn btn-accent btn-sm" href="{% url 'categories:manage' %}">Manage Groups</a>
+    {% endif %}
+  </div>
+
+  <form method="get" class="filter-bar">
+    <select name="department" class="form-control" aria-label="Filter by department">
+      <option value="">All Departments</option>
+      {% for key, label in departments %}
+        <option value="{{ key }}" {% if selected_department == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <input
+      type="search"
+      name="q"
+      value="{{ search_query }}"
+      placeholder="Search fashion product groups..."
+      class="form-control"
+      aria-label="Search fashion product groups"
+    >
+    <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+    {% if selected_department or search_query %}
+      <a class="btn btn-outline btn-sm" href="{% url 'categories:list' %}">Reset</a>
+    {% endif %}
+  </form>
+
+  <div class="grid-auto">
+    {% for category in categories %}
+      <article class="card">
+        <a class="card-media" href="{{ category.get_absolute_url }}">
+          <img src="{% category_img category %}" alt="{{ category.name }}">
+        </a>
+        <span class="badge">{{ category.get_department_display }}</span>
+        <h2 class="card-title">{{ category.name }}</h2>
+        <p class="card-text">{{ category.tagline|default:category.description|truncatewords:18 }}</p>
+        <div class="card-footer-row">
+          <a class="btn btn-primary btn-sm" href="{{ category.get_absolute_url }}">Explore Group</a>
+          <a class="btn btn-outline btn-sm" href="{% url 'products:list' %}?category={{ category.slug }}">Catalog</a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="card">
+        <h2 class="card-title">No Matching Fashion Groups</h2>
+        <p class="card-text">Try clearing your search filters to view all departments.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

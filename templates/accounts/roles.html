@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer &amp; Staff Roles · {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Access Architecture</span>
+      <h1 class="section-title">Customer &amp; Staff Roles</h1>
+    </div>
+  </div>
+  <div class="grid-auto">
+    {% for item in role_matrix %}
+      <article class="card">
+        <span class="badge">{{ item.badge }}</span>
+        <h2 class="card-title">{{ item.role }}</h2>
+        <p class="card-text">{{ item.summary }}</p>
+        <ul class="footer-list" style="color: var(--ink); margin-top: 0.35rem;">
+          {% for perm in item.permissions %}
+            <li>&bull; {{ perm }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

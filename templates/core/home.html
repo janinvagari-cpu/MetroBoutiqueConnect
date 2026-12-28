@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load static storefront_tags %}
+
+{% block title %}{{ store_name }} · Fashion Storefront{% endblock %}
+
+{% block hero %}
+<section class="section hero-card">
+  <div>
+    <span class="eyebrow">Week 2 · Public Fashion Storefront</span>
+    <h1 class="display-title">{{ store_name }}</h1>
+    <p class="lead">{{ store_info.short_intro }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'products:list' %}">Shop Catalog</a>
+      <a class="btn btn-accent" href="{% url 'core:costumes' %}">Explore Costumes</a>
+      <a class="btn btn-outline" href="{% url 'core:store_info' %}">Store Info &amp; Hours</a>
+      {% if not user.is_authenticated %}
+        <a class="btn btn-outline" href="{% url 'accounts:register' %}">Create Account</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="hero-visual-stack">
+    <div class="hero-image-frame">
+      <img src="{% static store_info.hero_image %}" alt="MetroBoutiqueConnect flagship boutique showroom">
+    </div>
+    <aside class="hero-panel">
+      <h2>Storefront Highlights</h2>
+      <div class="hero-stat-grid">
+        <div class="hero-stat">
+          <strong>5</strong>
+          <span>Signature Categories</span>
+        </div>
+        <div class="hero-stat">
+          <strong>{{ featured_products|length }}</strong>
+          <span>Featured Arrivals</span>
+        </div>
+        <div class="hero-stat">
+          <strong>{{ active_promotions|length }}</strong>
+          <span>Seasonal Offers</span>
+        </div>
+        <div class="hero-stat">
+          <strong>11</strong>
+          <span>Store Modules</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Signature Departments</span>
+      <h2 class="section-title">Shop by Fashion Category</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'categories:list' %}">All Fashion Groups</a>
+  </div>
+  <div class="grid-5">
+    {% for cat in storefront_categories %}
+      <article class="card">
+        <a class="card-media" href="{% url cat.url_name %}">
+          <img src="{% static cat.static_image %}" alt="{{ cat.name }} fashion collection">
+        </a>
+        <span class="badge">{{ cat.eyebrow }}</span>
+        <h3 class="card-title">{{ cat.name }}</h3>
+        <p class="card-text">{{ cat.tagline|truncatewords:14 }}</p>
+        <div class="card-footer-row">
+          <a class="btn btn-primary btn-sm" href="{% url cat.url_name %}">View {{ cat.name }}</a>
+          <a class="btn btn-outline btn-sm" href="{% url 'products:list' %}?category={{ cat.slug }}">Catalog</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% if active_promotions %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Seasonal Campaigns</span>
+      <h2 class="section-title">Current Boutique Offers</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'promotions:list' %}">All Promotions</a>
+  </div>
+  <div class="grid-2">
+    {% for promo in active_promotions %}
+      <article class="card">
+        <div class="card-footer-row" style="padding-top: 0; margin-top: 0;">
+          <span class="badge">{{ promo.discount_percent }}% OFF</span>
+          <span class="badge badge-dark">Code: {{ promo.code }}</span>
+        </div>
+        <h3 class="card-title">{{ promo.title }}</h3>
+        <p class="card-text">{{ promo.description }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Boutique Showcase</span>
+      <h2 class="section-title">Featured Arrivals</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'products:list' %}">Open Full Catalog</a>
+  </div>
+  <div class="grid-auto">
+    {% for product in featured_products %}
+      <article class="card">
+        <a class="card-media" href="{{ product.get_absolute_url }}">
+          <img src="{% product_img product %}" alt="{{ product.name }}">
+        </a>
+        <span class="badge badge-muted">{{ product.category.name }}</span>
+        <h3 class="card-title">{{ product.name }}</h3>
+        <p class="card-text">{{ product.short_description|default:product.description|truncatewords:14 }}</p>
+        <div class="card-footer-row">
+          <span class="price-tag">&#8377;{{ product.base_price }}</span>
+          <a class="btn btn-primary btn-sm" href="{{ product.get_absolute_url }}">View Product</a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="card">
+        <h3 class="card-title">Catalog Ready for Merchandise</h3>
+        <p class="card-text">Products added in the catalog app appear here automatically.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if categories %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Category Directory</span>
+      <h2 class="section-title">Active Database Collections</h2>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{% url 'categories:list' %}">Browse All</a>
+  </div>
+  <div class="grid-auto">
+    {% for category in categories %}
+      <article class="card">
+        <a class="card-media" href="{{ category.get_absolute_url }}">
+          <img src="{% category_img category %}" alt="{{ category.name }}">
+        </a>
+        <span class="badge">{{ category.get_department_display }}</span>
+        <h3 class="card-title">{{ category.name }}</h3>
+        <p class="card-text">{{ category.tagline|default:category.description|truncatewords:15 }}</p>
+        <div class="card-footer-row">
+          <a class="btn btn-outline btn-sm" href="{{ category.get_absolute_url }}">View Collection</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="section cta-banner">
+  <div style="max-width: 640px;">
+    <span class="eyebrow" style="color: #e7c8a9;">Boutique Concierge &amp; Member Access</span>
+    <h2 class="section-title" style="color: #fff;">Visit Our Flagship or Join Online</h2>
+    <p class="lead" style="margin-top: 0.45rem;">
+      Save wishlist favorites across Costumes, Wigs, Lingerie, Accessories, and Shoes, or schedule a private styling session at {{ store_info.flagship_name }}.
+    </p>
+  </div>
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+    {% if user.is_authenticated %}
+      <a class="btn btn-accent" href="{% url 'accounts:profile' %}">My Profile</a>
+    {% else %}
+      <a class="btn btn-accent" href="{% url 'accounts:register' %}">Customer Registration</a>
+    {% endif %}
+    <a class="btn btn-outline" href="{% url 'core:store_info' %}">Store Information</a>
+    <a class="btn btn-outline" href="{% url 'core:contact' %}">Contact Us</a>
+  </div>
+</section>
+{% endblock %}

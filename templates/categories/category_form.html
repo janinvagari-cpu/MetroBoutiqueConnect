@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if is_editing %}Edit{% else %}New{% endif %} Fashion Group · {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <span class="eyebrow">Staff Merchandising</span>
+  <h1 class="section-title">
+    {% if is_editing %}Edit "{{ category.name }}"{% else %}Create Fashion Product Group{% endif %}
+  </h1>
+
+  <form method="post" enctype="multipart/form-data" novalidate class="form-grid" style="margin-top: 1.25rem;">
+    {% csrf_token %}
+    {% include 'partials/_form_fields.html' %}
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <button type="submit" class="btn btn-primary">
+        {% if is_editing %}Save Changes{% else %}Create Fashion Group{% endif %}
+      </button>
+      <a class="btn btn-outline" href="{% url 'categories:manage' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

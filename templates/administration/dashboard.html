@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Staff &amp; Admin Portal · {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">Administration Module</span>
+      <h1 class="section-title">MetroBoutiqueConnect Staff Portal</h1>
+    </div>
+    <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+      <a class="btn btn-primary btn-sm" href="{% url 'categories:manage' %}">Manage Fashion Groups</a>
+      <a class="btn btn-outline btn-sm" href="{% url 'inventory:dashboard' %}">Inventory Monitor</a>
+      <a class="btn btn-outline btn-sm" href="{% url 'administration:inquiries' %}">Store Inquiries</a>
+      <a class="btn btn-outline btn-sm" href="/admin/">Django Admin</a>
+    </div>
+  </div>
+
+  <div class="grid-auto section">
+    <div class="card">
+      <span class="eyebrow">Fashion Groups</span>
+      <strong style="font-size: 1.8rem;">{{ stats.active_categories }} / {{ stats.categories }}</strong>
+      <span class="card-text">Active fashion product groups</span>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Catalog &amp; Variants</span>
+      <strong style="font-size: 1.8rem;">{{ stats.products }} / {{ stats.variants }}</strong>
+      <span class="card-text">Products and size-color variants</span>
+    </div>
+    <div class="card">
+      <span class="eyebrow">User Accounts</span>
+      <strong style="font-size: 1.8rem;">{{ role_summary.customers }}C · {{ role_summary.staff }}S · {{ role_summary.admins }}A</strong>
+      <span class="card-text">Customers, Staff, and Admins</span>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Store Inquiries</span>
+      <strong style="font-size: 1.8rem;">{{ stats.inquiries }}</strong>
+      <span class="card-text">Submitted contact inquiries</span>
+    </div>
+  </div>
+
+  <div class="grid-2 section">
+    <div class="card">
+      <h2 class="card-title">Project Directories &amp; Registered Apps</h2>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+        {% for folder in folder_checks %}
+          <span class="badge {% if folder.exists %}badge-success{% else %}badge-danger{% endif %}">
+            {{ folder.name }} {% if folder.exists %}Ready{% else %}Missing{% endif %}
+          </span>
+        {% endfor %}
+      </div>
+      <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+        {% for mod in registered_modules %}
+          <span class="badge {% if mod.is_installed %}badge-muted{% else %}badge-danger{% endif %}">
+            {{ mod.app_label }}
+          </span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-footer-row" style="margin-top: 0; padding-top: 0;">
+        <h2 class="card-title">Recent Store Inquiries</h2>
+        <a class="btn btn-outline btn-sm" href="{% url 'administration:inquiries' %}">View All</a>
+      </div>
+      {% for inquiry in recent_inquiries %}
+        <div style="padding-block: 0.45rem; border-bottom: 1px solid var(--border);">
+          <strong>{{ inquiry.subject }}</strong>
+          <div class="field-help">{{ inquiry.name }} ({{ inquiry.email }}) · {{ inquiry.created_at|date:"M d, Y H:i" }}</div>
+        </div>
+      {% empty %}
+        <p class="card-text">No customer inquiries submitted yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
